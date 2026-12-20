@@ -13,7 +13,7 @@ I initially saw them as sophisticated *stochastic parrots*: systems capable of r
 
 The idea that predicting the next token could lead to genuine reasoning seemed counterintuitive to me. How could a system trained primarily on language develop intellectual capabilities that extend beyond language itself?
 
-Recently, however, after listening to several interviews with Geoffrey Hinton, often referred to as one of the godfathers of artificial intelligence (particularly [this interview](https://www.youtube.com/watch?v=l6ZcFa8pybE) and [this one](https://www.youtube.com/watch?v=L8HdlknRkA4)), I have started to reconsider my position.
+Recently, however, after listening to several interviews with Geoffrey Hinton (particularly [this interview](https://www.youtube.com/watch?v=l6ZcFa8pybE) and [this one](https://www.youtube.com/watch?v=L8HdlknRkA4)), I have started to reconsider my position.
 
 His reflections on artificial intelligence made me question not only my understanding of LLMs, but also my understanding of human intelligence itself.
 
