@@ -1,19 +1,13 @@
 const THEME_KEY = "theme";
 const LIGHT = "light";
 const DARK = "dark";
-
-function getPreferredTheme(): string {
-  const stored = localStorage.getItem(THEME_KEY);
-  if (stored) return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? DARK
-    : LIGHT;
-}
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 
 // Reuse the value already set by the inline FOUC-prevention script if available.
 let themeValue: string =
   (window as unknown as { __theme?: { value: string } }).__theme?.value ??
-  getPreferredTheme();
+  localStorage.getItem(THEME_KEY) ??
+  (systemTheme.matches ? DARK : LIGHT);
 
 function persist(): void {
   localStorage.setItem(THEME_KEY, themeValue);
@@ -44,6 +38,12 @@ function setup(): void {
 
 setup();
 
+systemTheme.addEventListener("change", ({ matches }) => {
+  if (localStorage.getItem(THEME_KEY) !== null) return;
+  themeValue = matches ? DARK : LIGHT;
+  reflect();
+});
+
 // Re-run after View Transitions navigation.
 document.addEventListener("astro:after-swap", setup);
 
@@ -59,11 +59,3 @@ document.addEventListener("astro:before-swap", event => {
       ?.setAttribute("content", color);
   }
 });
-
-// Sync with OS-level dark/light preference changes.
-window
-  .matchMedia("(prefers-color-scheme: dark)")
-  .addEventListener("change", ({ matches }) => {
-    themeValue = matches ? DARK : LIGHT;
-    persist();
-  });

@@ -52,7 +52,7 @@ export default defineConfig({
       ],
     }),
     shikiConfig: {
-      themes: { light: "min-light", dark: "night-owl" },
+      themes: { light: "light-plus", dark: "dark-plus" },
       defaultColor: false,
       wrap: false,
       transformers: [

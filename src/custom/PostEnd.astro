@@ -1,11 +1,58 @@
 ---
-// Rendered on each post page, after the share links and before the
-// previous/next links. Add comments, a newsletter form or an author bio
-// here; use `post` to skip some posts. This file is yours: AstroPaper
-// never changes it after release.
 import type { CollectionEntry } from "astro:content";
 
 type Props = {
   post: CollectionEntry<"posts">;
 };
 ---
+
+<section aria-label="Comments" class="my-8">
+  <div class="giscus" data-category-id="DIC_kwDOWau7ds4DN71m"></div>
+</section>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const container = document.querySelector<HTMLElement>(".giscus");
+    const categoryId = container?.dataset.categoryId;
+    if (!container || !categoryId || container.childElementCount) return;
+
+    const root = document.documentElement;
+    const theme = () => (root.dataset.theme === "dark" ? "dark" : "light");
+    const client = document.createElement("script");
+    client.src = "https://giscus.app/client.js";
+    client.async = true;
+    client.crossOrigin = "anonymous";
+    Object.assign(client.dataset, {
+      repo: "luca-demma/luca-demma.github.io",
+      repoId: "R_kgDOWau7dg",
+      category: "Announcements",
+      categoryId,
+      mapping: "pathname",
+      strict: "1",
+      reactionsEnabled: "1",
+      inputPosition: "bottom",
+      lang: "en",
+      loading: "lazy",
+      theme: theme(),
+    });
+    container.append(client);
+
+    const observer = new MutationObserver(() => {
+      client.dataset.theme = theme();
+      container
+        .querySelector("iframe")
+        ?.contentWindow?.postMessage(
+          { giscus: { setConfig: { theme: theme() } } },
+          "https://giscus.app"
+        );
+    });
+    observer.observe(root, { attributeFilter: ["data-theme"] });
+    document.addEventListener(
+      "astro:before-swap",
+      () => observer.disconnect(),
+      {
+        once: true,
+      }
+    );
+  });
+</script>
